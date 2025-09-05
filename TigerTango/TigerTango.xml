@@ -1504,10 +1504,10 @@ ________________________________________________________________________________
 		</group>
 
 		<group name="cortina_buttons" x="+10" y="+60">
-			<button class="button_master" x="+0" y="+0" action="toggle '@$cortinaCheck'"
+			<button class="button_master" x="+0" y="+0" action="cycle '@$cortinaCheck' 3"
 				textsize="14" height="30" width="110"
-				text="GENRE CHECK">
-				<tooltip>If on,  will mark as cortina if genre includes the word\n &quot;Cortina&quot;. Otherwise a cortina is any track with genre not\ncontaining &quot;Tango&quot;, &quot;Vals&quot;, &quot;Milonga&quot; or &quot;Alternative&quot;</tooltip>
+				textaction="var_equal '@$cortinaCheck' 0 ? get_text 'NOT USED' : var_equal '@$cortinaCheck' 1 ? get_text 'USE GENRE' : get_text 'USE GROUPING'">
+				<tooltip>If set to USE GENRE, will mark as a cortina if genre includes\nthe word &quot;Cortina&quot;. If set to USE GROUPING, will mark as a\ncortina if grouping includes the word &quot;Cortina&quot;. Otherwise, if set\nto NOT USE, a cortina is any track with genre not containing\n&quot;Tango&quot;, &quot;Vals&quot;, &quot;Milonga&quot; or &quot;Alternative&quot;</tooltip>
 			</button>
 			<button class="button_master" x="+125" y="+0" action="toggle '@$tango3SongTanda'"
 				textsize="14" height="30" width="110"
@@ -2478,6 +2478,9 @@ ________________________________________________________________________________
 						(
 							(var_equal '@$cortinaCheck' 1) ?
 								((deck master get_genre & param_lowercase & param_contains 'cortina') ?
+								set '$isCortina' 1 : nothing) :
+							(var_equal '@$cortinaCheck' 2) ?
+								((deck master get_loaded_song 'grouping' & param_lowercase & param_contains 'cortina') ?
 								set '$isCortina' 1 : nothing) :
 							nothing
 						) &
